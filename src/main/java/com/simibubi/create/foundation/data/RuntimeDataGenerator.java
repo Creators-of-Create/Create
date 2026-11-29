@@ -61,6 +61,7 @@ public class RuntimeDataGenerator {
 		.add(Mods.Q.getId())
 		.add(Mods.BTN.getId())
 		.build();
+	private static final ResourceLocation FARMERS_DELIGHT_TREE_BARK = Mods.FD.asResource("tree_bark");
 
 	public static void insertIntoPack(DynamicPack dynamicPack) {
 		for (ResourceLocation itemId : BuiltInRegistries.ITEM.keySet()) {
@@ -132,7 +133,7 @@ public class RuntimeDataGenerator {
 			if (!noStrippedVariant) {
 				// Catch mods like JNE that have a non-stripped log prefixed but not the stripped log
 				if (BuiltInRegistries.ITEM.containsKey(nonStrippedId)) {
-					simpleWoodRecipe(nonStrippedId, itemId);
+					strippingRecipe(nonStrippedId, itemId);
 				}
 				simpleWoodRecipe(itemId, planksId, planksCount);
 			} else if (BuiltInRegistries.ITEM.containsKey(planksId)) {
@@ -191,6 +192,22 @@ public class RuntimeDataGenerator {
 				.duration(50)
 				.build();
 		}
+	}
+
+	private static void strippingRecipe(ResourceLocation inputId, ResourceLocation outputId) {
+		if (!BuiltInRegistries.ITEM.containsKey(outputId))
+			return;
+
+		StandardBuilder<CuttingRecipe> builder =
+			new StandardBuilder<>(inputId.getNamespace(), CuttingRecipe::new, inputId.getPath(), outputId.getPath());
+		builder.require(BuiltInRegistries.ITEM.get(inputId));
+		builder.output(BuiltInRegistries.ITEM.get(outputId));
+
+		if (!inputId.getPath().contains("block") && BuiltInRegistries.ITEM.containsKey(FARMERS_DELIGHT_TREE_BARK))
+			builder.output(BuiltInRegistries.ITEM.get(FARMERS_DELIGHT_TREE_BARK));
+
+		builder.duration(50);
+		builder.build();
 	}
 
 	private static void simpleSplashingRecipe(ResourceLocation first, ResourceLocation second) {
