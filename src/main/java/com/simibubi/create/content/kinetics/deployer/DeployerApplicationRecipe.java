@@ -62,7 +62,7 @@ public class DeployerApplicationRecipe extends ItemApplicationRecipe implements 
             return Component.literal("Invalid");
         }
 		return CreateLang.translateDirect("recipe.assembly.deploying_item",
-                matchingStacks[0].getDisplayName());
+                matchingStacks[0].getHoverName().getString());
 	}
 
 	@Override
