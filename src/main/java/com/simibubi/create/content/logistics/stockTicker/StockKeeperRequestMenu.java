@@ -6,6 +6,7 @@ import com.simibubi.create.AllMenuTypes;
 import com.simibubi.create.foundation.gui.menu.MenuBase;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -17,6 +18,7 @@ public class StockKeeperRequestMenu extends MenuBase<StockTickerBlockEntity> {
 
 	boolean isAdmin;
 	boolean isLocked;
+	BlockPos keeperPos;
 
 	public Object screenReference;
 
@@ -38,6 +40,8 @@ public class StockKeeperRequestMenu extends MenuBase<StockTickerBlockEntity> {
 	protected StockTickerBlockEntity createOnClient(RegistryFriendlyByteBuf extraData) {
 		isAdmin = extraData.readBoolean();
 		isLocked = extraData.readBoolean();
+		keeperPos = extraData.readBlockPos(); // Warn: Same order for write in StockTickerInteractionHandler
+
 		if (Minecraft.getInstance().level
 			.getBlockEntity(extraData.readBlockPos()) instanceof StockTickerBlockEntity stbe)
 			return stbe;

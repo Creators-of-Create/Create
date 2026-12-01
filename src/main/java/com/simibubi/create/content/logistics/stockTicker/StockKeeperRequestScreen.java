@@ -185,20 +185,19 @@ public class StockKeeperRequestScreen extends AbstractSimiContainerScreen<StockK
 		}
 
 		// Find the keeper for rendering
-		for (int yOffset : Iterate.zeroAndOne) {
-			for (Direction side : Iterate.horizontalDirections) {
-				BlockPos seatPos = blockEntity.getBlockPos().below(yOffset).relative(side);
-				for (SeatEntity seatEntity : blockEntity.getLevel().getEntitiesOfClass(SeatEntity.class, new AABB(seatPos))) {
-					if (!seatEntity.getPassengers().isEmpty() &&
-						seatEntity.getPassengers().get(0) instanceof LivingEntity keeper) {
-						stockKeeper = new WeakReference<>(keeper);
-					}
-				}
-				if (yOffset == 0 && blockEntity.getLevel()
-					.getBlockEntity(seatPos) instanceof BlazeBurnerBlockEntity bbbe) {
-					blaze = new WeakReference<>(bbbe);
-					return;
-				}
+		SeatEntity seat = Minecraft.getInstance().level
+			.getEntitiesOfClass(SeatEntity.class, new AABB(menu.keeperPos))
+			.stream()
+			.findFirst()
+			.orElse(null);
+
+		if (seat != null) {
+			if (seat.getPassengers().getFirst() instanceof LivingEntity entity)
+				stockKeeper = new WeakReference<>(entity);
+		} else {
+			// if not a seat, it's a blaze
+			if (blockEntity.getLevel().getBlockEntity(menu.keeperPos) instanceof BlazeBurnerBlockEntity bbbe) {
+				blaze = new WeakReference<>(bbbe);
 			}
 		}
 	}
