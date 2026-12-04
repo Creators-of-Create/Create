@@ -1,0 +1,10 @@
+{
+  "parent": "create:block/goggles",
+  "display": {
+    "head": {
+      "translation": [0, -1.5, 0],
+      "scale": [1.6, 1.6, 1.6],
+      "rotation": [0, 0, 180]
+    }
+  }
+}
