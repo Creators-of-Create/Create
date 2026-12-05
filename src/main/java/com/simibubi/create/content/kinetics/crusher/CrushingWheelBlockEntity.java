@@ -1,70 +1,25 @@
 package com.simibubi.create.content.kinetics.crusher;
 
-import java.util.List;
+import com.simibubi.create.content.kinetics.generic.largerolling.GenericLargeRollerBlockEntity;
 
-import com.simibubi.create.AllDamageTypes;
-import com.simibubi.create.content.kinetics.base.KineticBlockEntity;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour;
 
-import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.phys.AABB;
-import net.minecraft.world.phys.Vec3;
 
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.event.entity.living.LivingDropsEvent;
+import java.util.List;
 
-@EventBusSubscriber
-public class CrushingWheelBlockEntity extends KineticBlockEntity {
-	public CrushingWheelBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
-		super(type, pos, state);
-		setLazyTickRate(20);
+// this is pretty much ONLY here for backwards compat i think
+public class CrushingWheelBlockEntity extends GenericLargeRollerBlockEntity {
+	public CrushingWheelBlockEntity(BlockEntityType typeIn, BlockPos pos, BlockState state) {
+		super(typeIn, pos, state);
 	}
 
 	@Override
 	public void addBehaviours(List<BlockEntityBehaviour> behaviours) {
 		super.addBehaviours(behaviours);
 		registerAwardables(behaviours, AllAdvancements.CRUSHING_WHEEL, AllAdvancements.CRUSHER_MAXED);
-	}
-
-	@Override
-	public void onSpeedChanged(float prevSpeed) {
-		super.onSpeedChanged(prevSpeed);
-		fixControllers();
-	}
-
-	public void fixControllers() {
-		for (Direction d : Iterate.directions)
-			((CrushingWheelBlock) getBlockState().getBlock()).updateControllers(getBlockState(), getLevel(), getBlockPos(),
-				d);
-	}
-
-	@Override
-	protected AABB createRenderBoundingBox() {
-		return new AABB(worldPosition).inflate(1);
-	}
-
-	@Override
-	public void lazyTick() {
-		super.lazyTick();
-		fixControllers();
-	}
-
-	@SubscribeEvent
-	public static void handleCrushedMobDrops(LivingDropsEvent event) {
-		DamageSource damageSource = event.getSource();
-		if (!damageSource.is(AllDamageTypes.CRUSH))
-			return;
-		Vec3 outSpeed = Vec3.ZERO;
-		for (ItemEntity outputItem : event.getDrops()) {
-			outputItem.setDeltaMovement(outSpeed);
-		}
 	}
 }
