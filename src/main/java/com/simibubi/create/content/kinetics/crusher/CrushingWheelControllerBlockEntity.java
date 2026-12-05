@@ -50,7 +50,7 @@ public class CrushingWheelControllerBlockEntity extends GenericLargeRollerContro
 	@OnlyIn(Dist.CLIENT)
 	@Override
 	public void tickAudio() {
-		float pitch = Mth.clamp((processingSpeed / 256f) + .45f, .85f, 1f);
+		float pitch = Mth.clamp((crushingspeed / 256f) + .45f, .85f, 1f);
 		if (entityUUID == null && inventory.getStackInSlot(0)
 			.isEmpty())
 			return;

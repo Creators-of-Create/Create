@@ -54,7 +54,7 @@ public abstract class GenericLargeRollerControllerBlockEntity<R extends Standard
 	protected boolean searchForEntity;
 
 	public ProcessingInventory inventory;
-	public float processingSpeed;
+	public float crushingspeed;
 
 	public GenericLargeRollerControllerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
 		super(type, pos, state);
@@ -96,13 +96,13 @@ public abstract class GenericLargeRollerControllerBlockEntity<R extends Standard
 
 		if (!isOccupied())
 			return;
-		if (processingSpeed == 0)
+		if (crushingspeed == 0)
 			return;
 
 		if (level.isClientSide)
 			CatnipServices.PLATFORM.executeOnClientOnly(() -> () -> this.tickAudio());
 
-		float speed = processingSpeed * 4;
+		float speed = crushingspeed * 4;
 
 		Vec3 centerPos = VecHelper.getCenterOf(worldPosition);
 		Direction facing = getBlockState().getValue(GenericLargeRollerControllerBlock.FACING);
@@ -216,7 +216,7 @@ public abstract class GenericLargeRollerControllerBlockEntity<R extends Standard
 		if (!(processingEntity instanceof ItemEntity itemEntity)) {
 			Vec3 entityOutPos = outPos.add(facing.getAxis() == Axis.X ? .5f * offset : 0f,
 				facing.getAxis() == Axis.Y ? .5f * offset : 0f, facing.getAxis() == Axis.Z ? .5f * offset : 0f);
-			int rollingDamage = AllConfigs.server().kinetics.rollingDamage.get();
+			int rollingDamage = AllConfigs.server().kinetics.crushingDamage.get();
 
 			if (processingEntity instanceof LivingEntity livingEntity) {
 				if (livingEntity.getHealth() - rollingDamage <= 0 // Takes LivingEntity instances
@@ -228,7 +228,7 @@ public abstract class GenericLargeRollerControllerBlockEntity<R extends Standard
 					processingEntity.setPos(entityOutPos.x, entityOutPos.y, entityOutPos.z);
 				}
 			}
-			processingEntity.hurt(CreateDamageSources.roll(level), rollingDamage);
+			processingEntity.hurt(CreateDamageSources.crush(level), rollingDamage);
 			if (!processingEntity.isAlive()) {
 				processingEntity.setPos(entityOutPos.x, entityOutPos.y, entityOutPos.z);
 			}
@@ -313,7 +313,7 @@ public abstract class GenericLargeRollerControllerBlockEntity<R extends Standard
 		if (hasEntity())
 			compound.put("Entity", NbtUtils.createUUID(entityUUID));
 		compound.put("Inventory", inventory.serializeNBT(registries));
-		compound.putFloat("Speed", processingSpeed);
+		compound.putFloat("Speed", crushingspeed);
 		super.write(compound, registries, clientPacket);
 	}
 
@@ -324,7 +324,7 @@ public abstract class GenericLargeRollerControllerBlockEntity<R extends Standard
 			entityUUID = NbtUtils.loadUUID(NBTHelper.getINBT(compound, "Entity"));
 			this.searchForEntity = true;
 		}
-		processingSpeed = compound.getFloat("Speed");
+		crushingspeed = compound.getFloat("Speed");
 		inventory.deserializeNBT(registries, compound.getCompound("Inventory"));
 	}
 

@@ -51,7 +51,7 @@ public class GenericLargeRollerBlockEntity extends
 	@SubscribeEvent
 	public static void handleRolledMobDrops(LivingDropsEvent event) {
 		DamageSource damageSource = event.getSource();
-		if (!damageSource.is(AllDamageTypes.LARGE_ROLLER))
+		if (!damageSource.is(AllDamageTypes.CRUSH))
 			return;
 		Vec3 outSpeed = Vec3.ZERO;
 		for (ItemEntity outputItem : event.getDrops()) {

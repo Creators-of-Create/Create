@@ -87,7 +87,7 @@ public abstract class GenericLargeRollerControllerBlock<E extends GenericLargeRo
 		E be = getBlockEntity(worldIn, pos);
 		if (be == null)
 			return;
-		if (be.processingSpeed == 0)
+		if (be.crushingspeed == 0)
 			return;
 //		if (entityIn instanceof ItemEntity)
 //			((ItemEntity) entityIn).setPickUpDelay(10);
@@ -135,8 +135,8 @@ public abstract class GenericLargeRollerControllerBlock<E extends GenericLargeRo
 	public void updateSpeed(BlockState state, LevelAccessor world, BlockPos pos) {
 		withBlockEntityDo(world, pos, be -> {
 			if (!state.getValue(VALID)) {
-				if (be.processingSpeed != 0) {
-					be.processingSpeed = 0;
+				if (be.crushingspeed != 0) {
+					be.crushingspeed = 0;
 					be.sendData();
 				}
 				return;
@@ -155,7 +155,7 @@ public abstract class GenericLargeRollerControllerBlock<E extends GenericLargeRo
 				if (adjBE == null || adjBE.getClass() != wheelEntry().get().getBlockEntityClass())
 					continue;
 				GenericLargeRollerBlockEntity cwbe = (GenericLargeRollerBlockEntity) adjBE;
-				be.processingSpeed = Math.abs(cwbe.getSpeed() / 50f);
+				be.crushingspeed = Math.abs(cwbe.getSpeed() / 50f);
 				be.sendData();
 
 				if (cwbe instanceof CrushingWheelBlockEntity) {
@@ -171,7 +171,7 @@ public abstract class GenericLargeRollerControllerBlock<E extends GenericLargeRo
 
 	@Override
 	public VoxelShape getCollisionShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
-		VoxelShape standardShape = AllShapes.LARGE_ROLLER_CONTROLLER_COLLISION.get(state.getValue(FACING));
+		VoxelShape standardShape = AllShapes.CRUSHING_WHEEL_COLLISION_SHAPE.get(state.getValue(FACING));
 
 		if (!state.getValue(VALID))
 			return standardShape;
