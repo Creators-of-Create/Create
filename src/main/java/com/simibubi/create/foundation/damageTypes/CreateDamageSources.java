@@ -15,7 +15,7 @@ import net.minecraft.world.level.LevelReader;
 
 public class CreateDamageSources {
 	public static DamageSource roll(Level level) {
-		return source(AllDamageTypes.ROLL, level);
+		return source(AllDamageTypes.LARGE_ROLLER, level);
 	}
 
 	public static DamageSource cuckooSurprise(Level level) {
