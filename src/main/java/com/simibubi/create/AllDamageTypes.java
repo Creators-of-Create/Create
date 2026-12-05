@@ -11,7 +11,7 @@ import net.minecraft.world.damagesource.DamageType;
 
 public class AllDamageTypes {
 	public static final ResourceKey<DamageType>
-			CRUSH = key("large_roller"),
+			CRUSH = key("crush"),
 			CUCKOO_SURPRISE = key("cuckoo_surprise"),
 			FAN_FIRE = key("fan_fire"),
 			FAN_LAVA = key("fan_lava"),

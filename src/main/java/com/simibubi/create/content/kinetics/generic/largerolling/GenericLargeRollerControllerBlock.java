@@ -171,7 +171,7 @@ public abstract class GenericLargeRollerControllerBlock<E extends GenericLargeRo
 
 	@Override
 	public VoxelShape getCollisionShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
-		VoxelShape standardShape = AllShapes.CRUSHING_WHEEL_COLLISION_SHAPE.get(state.getValue(FACING));
+		VoxelShape standardShape = AllShapes.CRUSHING_WHEEL_CONTROLLER_COLLISION.get(state.getValue(FACING));
 
 		if (!state.getValue(VALID))
 			return standardShape;

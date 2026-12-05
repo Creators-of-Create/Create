@@ -43,7 +43,7 @@ public abstract class GenericLargeRollerBlock<E extends GenericLargeRollerBlockE
 
 	@Override
 	public VoxelShape getCollisionShape(BlockState state, BlockGetter worldIn, BlockPos pos, CollisionContext context) {
-		return AllShapes.LARGE_ROLLER_COLLISION_SHAPE;
+		return AllShapes.CRUSHING_WHEEL_COLLISION_SHAPE;
 	}
 
 	@Override
