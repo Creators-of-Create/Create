@@ -23,7 +23,7 @@ public class DamageTypeTagGen extends TagsProvider<DamageType> {
 	@Override
 	protected void addTags(HolderLookup.Provider provider) {
 		tag(DamageTypeTags.BYPASSES_ARMOR)
-				.add(AllDamageTypes.CRUSH, AllDamageTypes.FAN_FIRE, AllDamageTypes.FAN_LAVA, AllDamageTypes.DRILL, AllDamageTypes.SAW);
+				.add(AllDamageTypes.ROLL, AllDamageTypes.FAN_FIRE, AllDamageTypes.FAN_LAVA, AllDamageTypes.DRILL, AllDamageTypes.SAW);
 		tag(DamageTypeTags.IS_FIRE)
 				.add(AllDamageTypes.FAN_FIRE, AllDamageTypes.FAN_LAVA);
 		tag(DamageTypeTags.IS_EXPLOSION)

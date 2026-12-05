@@ -11,7 +11,7 @@ import net.minecraft.world.damagesource.DamageType;
 
 public class AllDamageTypes {
 	public static final ResourceKey<DamageType>
-			CRUSH = key("crush"),
+            ROLL = key("crush"),
 			CUCKOO_SURPRISE = key("cuckoo_surprise"),
 			FAN_FIRE = key("fan_fire"),
 			FAN_LAVA = key("fan_lava"),
@@ -26,7 +26,7 @@ public class AllDamageTypes {
 	}
 
 	public static void bootstrap(BootstrapContext<DamageType> ctx) {
-		new DamageTypeBuilder(CRUSH).scaling(DamageScaling.ALWAYS).register(ctx);
+		new DamageTypeBuilder(ROLL).scaling(DamageScaling.ALWAYS).register(ctx);
 		new DamageTypeBuilder(CUCKOO_SURPRISE).scaling(DamageScaling.ALWAYS).exhaustion(0.1f).register(ctx);
 		new DamageTypeBuilder(FAN_FIRE).effects(DamageEffects.BURNING).register(ctx);
 		new DamageTypeBuilder(FAN_LAVA).effects(DamageEffects.BURNING).register(ctx);
