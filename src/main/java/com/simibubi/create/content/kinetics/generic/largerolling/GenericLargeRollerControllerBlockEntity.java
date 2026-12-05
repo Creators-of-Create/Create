@@ -91,7 +91,7 @@ public abstract class GenericLargeRollerControllerBlockEntity<R extends Standard
 			if (search.isEmpty())
 				clear();
 			else
-				processingEntity = search.get(0);
+				processingEntity = search.getFirst();
 		}
 
 		if (!isOccupied())

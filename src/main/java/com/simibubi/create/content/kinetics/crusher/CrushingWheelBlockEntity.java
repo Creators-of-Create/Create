@@ -9,8 +9,6 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
-import net.neoforged.fml.common.EventBusSubscriber;
-
 import java.util.List;
 
 // this is pretty much ONLY here for backwards compat i think
