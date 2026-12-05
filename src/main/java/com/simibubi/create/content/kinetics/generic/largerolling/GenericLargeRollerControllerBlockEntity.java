@@ -1,6 +1,5 @@
 package com.simibubi.create.content.kinetics.generic.largerolling;
 
-import com.simibubi.create.AllRecipeTypes;
 import com.simibubi.create.content.kinetics.belt.behaviour.DirectBeltInputBehaviour;
 import com.simibubi.create.content.processing.recipe.ProcessingInventory;
 import com.simibubi.create.content.processing.recipe.StandardProcessingRecipe;
@@ -10,8 +9,6 @@ import com.simibubi.create.foundation.blockEntity.behaviour.BlockEntityBehaviour
 
 import com.simibubi.create.foundation.damageTypes.CreateDamageSources;
 import com.simibubi.create.foundation.item.ItemHelper;
-import com.simibubi.create.foundation.sound.SoundScapes;
-import com.simibubi.create.foundation.sound.SoundScapes.AmbienceGroup;
 import com.simibubi.create.infrastructure.config.AllConfigs;
 
 import net.createmod.catnip.math.VecHelper;
@@ -43,18 +40,17 @@ import net.minecraft.world.phys.Vec3;
 
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.api.distmarker.OnlyIn;
-import net.neoforged.neoforge.items.wrapper.RecipeWrapper;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-public abstract class GenericLargeRollerControllerBlockEntity
+public abstract class GenericLargeRollerControllerBlockEntity<R extends StandardProcessingRecipe<?>>
 	extends SmartBlockEntity implements Clearable {
 
 	public Entity processingEntity;
-	private UUID entityUUID;
+	protected UUID entityUUID;
 	protected boolean searchForEntity;
 
 	public ProcessingInventory inventory;
@@ -256,14 +252,7 @@ public abstract class GenericLargeRollerControllerBlockEntity
 	}
 
 	@OnlyIn(Dist.CLIENT)
-	public void tickAudio() {
-		float pitch = Mth.clamp((processingSpeed / 256f) + .45f, .85f, 1f);
-		if (entityUUID == null && inventory.getStackInSlot(0)
-			.isEmpty())
-			return;
-		// TODO make this an abstract function maybe?
-		SoundScapes.play(AmbienceGroup.CRUSHING, worldPosition, pitch);
-	}
+	public void tickAudio() { }
 
 	private void intakeItem(ItemEntity itemEntity) {
 		inventory.clear();
@@ -292,7 +281,7 @@ public abstract class GenericLargeRollerControllerBlockEntity
 	}
 
 	private void applyRecipe() {
-		Optional<RecipeHolder<StandardProcessingRecipe<RecipeWrapper>>> recipe = findRecipe();
+		Optional<RecipeHolder<R>> recipe = findRecipe();
 
 		List<ItemStack> list = new ArrayList<>();
 		if (recipe.isPresent()) {
@@ -317,7 +306,7 @@ public abstract class GenericLargeRollerControllerBlockEntity
 
 	}
 
-	public abstract Optional<RecipeHolder<StandardProcessingRecipe<RecipeWrapper>>> findRecipe();
+	public abstract Optional<RecipeHolder<R>> findRecipe();
 
 	@Override
 	public void write(CompoundTag compound, HolderLookup.Provider registries, boolean clientPacket) {
@@ -350,7 +339,7 @@ public abstract class GenericLargeRollerControllerBlockEntity
 	}
 
 	private void itemInserted(ItemStack stack) {
-		Optional<RecipeHolder<StandardProcessingRecipe<RecipeWrapper>>> recipe = findRecipe();
+		Optional<RecipeHolder<R>> recipe = findRecipe();
 		inventory.remainingTime = recipe.isPresent() ? recipe.get().value()
 			.getProcessingDuration() : 100;
 		inventory.appliedRecipe = false;

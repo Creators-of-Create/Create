@@ -1,6 +1,7 @@
 package com.simibubi.create.content.kinetics.generic.largerolling;
 
 import com.simibubi.create.AllShapes;
+import com.simibubi.create.content.kinetics.crusher.CrushingWheelBlockEntity;
 import com.simibubi.create.foundation.advancement.AllAdvancements;
 import com.simibubi.create.foundation.block.IBE;
 
@@ -157,10 +158,11 @@ public abstract class GenericLargeRollerControllerBlock<E extends GenericLargeRo
 				be.processingSpeed = Math.abs(cwbe.getSpeed() / 50f);
 				be.sendData();
 
-				// TODO
-				cwbe.award(AllAdvancements.CRUSHING_WHEEL);
-				if (Math.abs(cwbe.getSpeed()) > AllConfigs.server().kinetics.maxRotationSpeed.get() - 1)
-					cwbe.award(AllAdvancements.CRUSHER_MAXED);
+				if (cwbe instanceof CrushingWheelBlockEntity) {
+					cwbe.award(AllAdvancements.CRUSHING_WHEEL);
+					if (Math.abs(cwbe.getSpeed()) > AllConfigs.server().kinetics.maxRotationSpeed.get() - 1)
+						cwbe.award(AllAdvancements.CRUSHER_MAXED);
+				}
 
 				break;
 			}
