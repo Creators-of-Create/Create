@@ -123,6 +123,7 @@ public class AllPartialModels {
 		SPEED_CONTROLLER_BRACKET = block("rotation_speed_controller/bracket"),
 
 		GOGGLES = block("goggles"),
+		GOGGLES_LOWERED = block("goggles_lowered"),
 
 		EJECTOR_TOP = block("weighted_ejector/top"),
 
