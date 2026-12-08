@@ -1,6 +1,7 @@
 package com.simibubi.create.foundation.data.recipe;
 
 import static com.simibubi.create.foundation.data.recipe.CommonMetal.ALUMINUM;
+import static com.simibubi.create.foundation.data.recipe.CommonMetal.COBALT;
 import static com.simibubi.create.foundation.data.recipe.CommonMetal.LEAD;
 import static com.simibubi.create.foundation.data.recipe.CommonMetal.NICKEL;
 import static com.simibubi.create.foundation.data.recipe.CommonMetal.OSMIUM;
@@ -157,7 +158,8 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 
 	GILDED_BLACKSTONE = ore(Items.BLACKSTONE, () -> Items.GILDED_BLACKSTONE, () -> Items.GOLD_NUGGET, 18, 400),
 
-	OSMIUM_ORE = moddedOre(OSMIUM, AllItems.CRUSHED_OSMIUM::get),
+	COBALT_ORE = moddedOre(COBALT, AllItems.CRUSHED_COBALT::get),
+		OSMIUM_ORE = moddedOre(OSMIUM, AllItems.CRUSHED_OSMIUM::get),
 		PLATINUM_ORE = moddedOre(PLATINUM, AllItems.CRUSHED_PLATINUM::get),
 		SILVER_ORE = moddedOre(SILVER, AllItems.CRUSHED_SILVER::get),
 		TIN_ORE = moddedOre(TIN, AllItems.CRUSHED_TIN::get),
@@ -172,7 +174,8 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		RAW_GOLD_ORE = rawOre("gold", () -> Tags.Items.RAW_MATERIALS_GOLD, AllItems.CRUSHED_GOLD::get, 2),
 		RAW_ZINC_ORE = rawOre("zinc", () -> CommonMetal.ZINC.rawOres, AllItems.CRUSHED_ZINC::get, 1),
 
-	OSMIUM_RAW_ORE = moddedRawOre(OSMIUM, AllItems.CRUSHED_OSMIUM::get),
+	COBALT_RAW_ORE = moddedRawOre(COBALT, AllItems.CRUSHED_COBALT::get),
+		OSMIUM_RAW_ORE = moddedRawOre(OSMIUM, AllItems.CRUSHED_OSMIUM::get),
 		PLATINUM_RAW_ORE = moddedRawOre(PLATINUM, AllItems.CRUSHED_PLATINUM::get),
 		SILVER_RAW_ORE = moddedRawOre(SILVER, AllItems.CRUSHED_SILVER::get),
 		TIN_RAW_ORE = moddedRawOre(TIN, AllItems.CRUSHED_TIN::get),
@@ -187,7 +190,8 @@ public final class CreateCrushingRecipeGen extends CrushingRecipeGen {
 		RAW_GOLD_BLOCK = rawOreBlock("gold", () -> Tags.Items.STORAGE_BLOCKS_RAW_GOLD, AllItems.CRUSHED_GOLD::get, 2),
 		RAW_ZINC_BLOCK = rawOreBlock("zinc", CommonMetal.ZINC.rawStorageBlocks::items, AllItems.CRUSHED_ZINC::get, 1),
 
-	OSMIUM_RAW_BLOCK = moddedRawOreBlock(OSMIUM, AllItems.CRUSHED_OSMIUM::get),
+	COBALT_RAW_BLOCK = moddedRawOreBlock(COBALT, AllItems.CRUSHED_COBALT::get),
+		OSMIUM_RAW_BLOCK = moddedRawOreBlock(OSMIUM, AllItems.CRUSHED_OSMIUM::get),
 		PLATINUM_RAW_BLOCK = moddedRawOreBlock(PLATINUM, AllItems.CRUSHED_PLATINUM::get),
 		SILVER_RAW_BLOCK = moddedRawOreBlock(SILVER, AllItems.CRUSHED_SILVER::get),
 		TIN_RAW_BLOCK = moddedRawOreBlock(TIN, AllItems.CRUSHED_TIN::get),

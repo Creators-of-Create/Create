@@ -8,6 +8,7 @@ import static com.simibubi.create.foundation.data.recipe.Mods.IF;
 import static com.simibubi.create.foundation.data.recipe.Mods.MEK;
 import static com.simibubi.create.foundation.data.recipe.Mods.OREGANIZED;
 import static com.simibubi.create.foundation.data.recipe.Mods.TH;
+import static com.simibubi.create.foundation.data.recipe.Mods.TIC;
 import static com.simibubi.create.foundation.data.recipe.Mods.VANILLA;
 
 import java.util.Collections;
@@ -33,6 +34,7 @@ public enum CommonMetal {
 	BRASS(false, CREATE),
 
 	ALUMINUM(IE, IC2),
+	COBALT(TIC),
 	LEAD(MEK, TH, IE, OREGANIZED),
 	NICKEL(TH, IE),
 	OSMIUM(MEK),
