@@ -1,7 +1,6 @@
 package com.simibubi.create.content.contraptions.data;
 
 import com.simibubi.create.compat.Mods;
-import com.simibubi.create.foundation.mixin.accessor.NbtAccounterAccessor;
 
 import io.netty.buffer.Unpooled;
 import net.minecraft.Util;
@@ -48,7 +47,7 @@ public class ContraptionPickupLimiting {
 		test.writeNbt(data);
 		NbtAccounter sizeTracker = NbtAccounter.unlimitedHeap();
 		test.readNbt(sizeTracker);
-		long size = ((NbtAccounterAccessor) sizeTracker).create$getUsage();
+		long size = sizeTracker.getUsage();
 		test.release();
 		return size;
 	}
