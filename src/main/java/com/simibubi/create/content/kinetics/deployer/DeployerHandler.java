@@ -250,6 +250,8 @@ public class DeployerHandler {
 			LeftClickBlock event = CommonHooks.onLeftClickBlock(player, clickedPos, face, ServerboundPlayerActionPacket.Action.START_DESTROY_BLOCK);
 			if (event.isCanceled())
 				return;
+			if (!item.canAttackBlock(clickedState, level, clickedPos, player))
+				return;
 			if (BlockHelper.extinguishFire(level, player, clickedPos, face))
 				return;
 			if (event.getUseBlock() != TriState.FALSE)
