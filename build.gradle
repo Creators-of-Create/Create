@@ -49,6 +49,11 @@ neoForge {
         }
     }
 
+    unitTest {
+        enable()
+        testedMod = mods.getByName(mod_id as String)
+    }
+
     runs {
         configureEach {
             systemProperty("forge.logging.markers", "REGISTRIES")
@@ -180,6 +185,13 @@ dependencies {
 
     compileOnly("xaero.lib:xaerolib-neoforge-1.21:1.0.42")
     compileOnly("curse.maven:xaeros-world-map-317780:7401095")
+
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.2")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+test {
+    useJUnitPlatform()
 }
 
 sourceSets.main {
