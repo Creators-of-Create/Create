@@ -1,6 +1,7 @@
 package com.simibubi.create.content.contraptions.behaviour;
 
 import com.simibubi.create.content.contraptions.Contraption;
+import com.simibubi.create.content.decoration.TrainTrapdoorBlock;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
@@ -13,8 +14,10 @@ public class TrapdoorMovingInteraction extends SimpleBlockMovingInteraction {
 
 	@Override
 	protected BlockState handle(Player player, Contraption contraption, BlockPos pos, BlockState currentState) {
-		SoundEvent sound = currentState.getValue(TrapDoorBlock.OPEN) ? SoundEvents.WOODEN_TRAPDOOR_CLOSE
-			: SoundEvents.WOODEN_TRAPDOOR_OPEN;
+		boolean trainTrapdoor = currentState.getBlock() instanceof TrainTrapdoorBlock;
+		SoundEvent sound = currentState.getValue(TrapDoorBlock.OPEN)
+							   ? trainTrapdoor ? SoundEvents.IRON_TRAPDOOR_CLOSE : SoundEvents.WOODEN_DOOR_CLOSE
+							   : trainTrapdoor ? SoundEvents.IRON_TRAPDOOR_OPEN : SoundEvents.WOODEN_DOOR_OPEN;
 		float pitch = player.level().random.nextFloat() * 0.1F + 0.9F;
 		playSound(player, sound, pitch);
 		return currentState.cycle(TrapDoorBlock.OPEN);
@@ -24,5 +27,4 @@ public class TrapdoorMovingInteraction extends SimpleBlockMovingInteraction {
 	protected boolean updateColliders() {
 		return true;
 	}
-
 }
