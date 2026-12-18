@@ -5,7 +5,6 @@ import com.simibubi.create.AllShapes;
 import com.simibubi.create.foundation.block.IBE;
 import com.simibubi.create.foundation.block.WrenchableDirectionalBlock;
 
-import net.createmod.catnip.data.Iterate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -91,7 +90,7 @@ public class RedstoneLinkBlock extends WrenchableDirectionalBlock implements IBE
 		if (state.getValue(RECEIVER))
 			return;
 
-		int power = getPower(level, state, pos);
+		int power = level.getBestNeighborSignal(pos);
 		int powerFromPanels = getBlockEntityOptional(level, pos).map(be -> {
 			if (be.panelSupport == null)
 				return 0;
@@ -114,17 +113,6 @@ public class RedstoneLinkBlock extends WrenchableDirectionalBlock implements IBE
 
 		int transmit = power;
 		withBlockEntityDo(level, pos, be -> be.transmit(transmit));
-	}
-
-	private static int getPower(Level level, BlockState state, BlockPos pos) {
-		int power = 0;
-		for (Direction direction : Iterate.directions)
-			power = Math.max(level.getSignal(pos.relative(direction), direction), power);
-		for (Direction direction : Iterate.directions) {
-			if (state.getValue(FACING).getOpposite() != direction)
-				power = Math.max(level.getSignal(pos.relative(direction), Direction.UP), power);
-		}
-		return power;
 	}
 
 	@Override
@@ -171,7 +159,7 @@ public class RedstoneLinkBlock extends WrenchableDirectionalBlock implements IBE
 			boolean blockPowered = level.hasNeighborSignal(pos);
 			level.setBlock(pos, state.cycle(RECEIVER)
 				.setValue(POWERED, blockPowered), Block.UPDATE_ALL);
-			be.transmit(wasReceiver ? 0 : getPower(level, state, pos));
+			be.transmit(wasReceiver ? 0 : level.getBestNeighborSignal(pos));
 			return InteractionResult.SUCCESS;
 		});
 	}
