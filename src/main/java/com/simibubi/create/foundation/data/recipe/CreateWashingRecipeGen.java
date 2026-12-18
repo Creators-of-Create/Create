@@ -1,6 +1,7 @@
 package com.simibubi.create.foundation.data.recipe;
 
 import static com.simibubi.create.foundation.data.recipe.CommonMetal.ALUMINUM;
+import static com.simibubi.create.foundation.data.recipe.CommonMetal.COBALT;
 import static com.simibubi.create.foundation.data.recipe.CommonMetal.LEAD;
 import static com.simibubi.create.foundation.data.recipe.CommonMetal.NICKEL;
 import static com.simibubi.create.foundation.data.recipe.CommonMetal.OSMIUM;
@@ -69,7 +70,8 @@ public final class CreateWashingRecipeGen extends WashingRecipeGen {
 		CRUSHED_GOLD = crushedOre(AllItems.CRUSHED_GOLD, () -> Items.GOLD_NUGGET, () -> Items.QUARTZ, .5f),
 		CRUSHED_IRON = crushedOre(AllItems.CRUSHED_IRON, () -> Items.IRON_NUGGET, () -> Items.REDSTONE, .75f),
 
-	CRUSHED_OSMIUM = moddedCrushedOre(AllItems.CRUSHED_OSMIUM, OSMIUM),
+	CRUSHED_COBALT = moddedCrushedOre(AllItems.CRUSHED_COBALT, COBALT),
+		CRUSHED_OSMIUM = moddedCrushedOre(AllItems.CRUSHED_OSMIUM, OSMIUM),
 		CRUSHED_PLATINUM = moddedCrushedOre(AllItems.CRUSHED_PLATINUM, PLATINUM),
 		CRUSHED_SILVER = moddedCrushedOre(AllItems.CRUSHED_SILVER, SILVER),
 		CRUSHED_TIN = moddedCrushedOre(AllItems.CRUSHED_TIN, TIN),
