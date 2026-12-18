@@ -134,7 +134,7 @@ public class BlazeBurnerBlock extends HorizontalDirectionalBlock implements IBE<
 		if (be != null && be.stockKeeper) {
 			StockTickerBlockEntity stockTicker = BlazeBurnerBlockEntity.getStockTicker(level, pos);
 			if (stockTicker != null)
-				StockTickerInteractionHandler.interactWithLogisticsManagerAt(player, level, stockTicker.getBlockPos());
+				StockTickerInteractionHandler.interactWithLogisticsManagerAt(player, level, stockTicker.getBlockPos(), pos);
 			return ItemInteractionResult.SUCCESS;
 		}
 

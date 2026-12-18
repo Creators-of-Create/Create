@@ -51,13 +51,17 @@ public class StockTickerInteractionHandler {
 		if (targetPos == null)
 			return;
 
-		if (interactWithLogisticsManagerAt(player, level, targetPos)) {
+		BlockPos keeperPos = entity.getVehicle() instanceof SeatEntity seat ? seat.blockPosition() : null;
+		if (keeperPos == null)
+			return;
+
+		if (interactWithLogisticsManagerAt(player, level, targetPos, keeperPos)) {
 			event.setCancellationResult(InteractionResult.SUCCESS);
 			event.setCanceled(true);
 		}
 	}
 
-	public static boolean interactWithLogisticsManagerAt(Player player, Level level, BlockPos targetPos) {
+	public static boolean interactWithLogisticsManagerAt(Player player, Level level, BlockPos targetPos, BlockPos keeperPos) {
 		ItemStack mainHandItem = player.getMainHandItem();
 
 		if (AllItems.SHOPPING_LIST.isIn(mainHandItem)) {
@@ -85,6 +89,7 @@ public class StockTickerInteractionHandler {
 			sp.openMenu(stbe.new RequestMenuProvider(), buf -> {
 				buf.writeBoolean(showLockOption);
 				buf.writeBoolean(isCurrentlyLocked);
+				buf.writeBlockPos(keeperPos); // Warn: Same order for read in StockKeeperRequestMenu
 				buf.writeBlockPos(targetPos);
 			});
 			stbe.getRecentSummary()
