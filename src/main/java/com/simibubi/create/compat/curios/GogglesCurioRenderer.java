@@ -2,6 +2,7 @@ package com.simibubi.create.compat.curios;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
+import com.simibubi.create.AllPartialModels;
 import com.simibubi.create.Create;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
@@ -15,6 +16,7 @@ import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.texture.OverlayTexture;
+import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -54,16 +56,16 @@ public class GogglesCurioRenderer implements ICurioRenderer {
 		matrixStack.mulPose(Axis.ZP.rotationDegrees(180.0f));
 		matrixStack.scale(0.625f, 0.625f, 0.625f);
 
-		if(!slotContext.entity().getItemBySlot(EquipmentSlot.HEAD).isEmpty()) {
-			matrixStack.mulPose(Axis.ZP.rotationDegrees(180.0f));
-			matrixStack.translate(0, -0.25, 0);
-		}
+		BakedModel model = slotContext.entity().getItemBySlot(EquipmentSlot.HEAD).isEmpty() ?
+			AllPartialModels.GOGGLES.get() :
+			AllPartialModels.GOGGLES_LOWERED.get();
 
 		// Render
 		Minecraft mc = Minecraft.getInstance();
 		mc.getItemRenderer()
-			.renderStatic(stack, ItemDisplayContext.HEAD, light, OverlayTexture.NO_OVERLAY, matrixStack,
-				renderTypeBuffer, mc.level, 0);
+			.render(stack, ItemDisplayContext.HEAD, false, matrixStack, renderTypeBuffer, light,
+				OverlayTexture.NO_OVERLAY, model);
+
 		matrixStack.popPose();
 	}
 
