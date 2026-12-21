@@ -239,9 +239,9 @@ public class MaterialChecklist {
 		int stacks = amount / stackSize;
 		int remainder = amount % stackSize;
         MutableComponent tc = Component.empty();
-		tc.append(item.getHoverName())
+		tc.append(item.getHoverName().copy()
 			.setStyle(Style.EMPTY
-				.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_ITEM, new HoverEvent.ItemStackInfo(item))));
+				.withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_ITEM, new HoverEvent.ItemStackInfo(item)))));
 
 		if (!unfinished && forBook)
 			tc.append(" \u2714");
