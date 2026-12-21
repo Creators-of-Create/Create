@@ -762,8 +762,8 @@ public class BasinBlockEntity extends SmartBlockEntity implements IHaveGoggleInf
 			if (stackInSlot.isEmpty())
 				continue;
 			CreateLang.text("")
-				.add(Component.translatable(stackInSlot.getDescriptionId())
-					.withStyle(ChatFormatting.GRAY))
+				.add(stackInSlot.getHoverName())
+					.style(ChatFormatting.GRAY)
 				.add(CreateLang.text(" x" + stackInSlot.getCount())
 					.style(ChatFormatting.GREEN))
 				.forGoggles(tooltip, 1);
