@@ -283,18 +283,11 @@ public class MechanicalCrafterBlockEntity extends KineticBlockEntity implements 
 					return;
 				}
 
+				List<ItemStack> containers = new ArrayList<>();
 				ItemStack result =
-					isVirtual() ? scriptedResult : RecipeGridHandler.tryToApplyRecipe(level, groupedItems);
+					isVirtual() ? scriptedResult : RecipeGridHandler.tryToApplyRecipe(level, groupedItems, containers);
 
 				if (result != null) {
-					List<ItemStack> containers = new ArrayList<>();
-					groupedItems.grid.values()
-						.forEach(stack -> {
-							if (stack.hasCraftingRemainingItem())
-								containers.add(stack.getCraftingRemainingItem()
-									.copy());
-						});
-
 					if (isVirtual())
 						groupedItemsBeforeCraft = groupedItems;
 

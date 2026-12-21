@@ -139,7 +139,7 @@ public class RecipeGridHandler {
 		return AllBlocks.MECHANICAL_CRAFTER.has(state);
 	}
 
-	public static ItemStack tryToApplyRecipe(Level world, GroupedItems items) {
+	public static ItemStack tryToApplyRecipe(Level world, GroupedItems items, List<ItemStack> remainingItems) {
 		items.calcStats();
 		CraftingInput craftingInput = MechanicalCraftingInput.of(items);
 		ItemStack result = null;
@@ -148,11 +148,17 @@ public class RecipeGridHandler {
 			result = world.getRecipeManager()
 				.getRecipeFor(RecipeType.CRAFTING, craftingInput, world)
 				.filter(r -> isRecipeAllowed(r, craftingInput))
-				.map(r -> r.value().assemble(craftingInput, registryAccess))
+				.map(r -> {
+					remainingItems.addAll(r.value().getRemainingItems(craftingInput));
+					return r.value().assemble(craftingInput, registryAccess);
+				})
 				.orElse(null);
 		if (result == null)
 			result = AllRecipeTypes.MECHANICAL_CRAFTING.find(craftingInput, world)
-				.map(r -> r.value().assemble(craftingInput, registryAccess))
+				.map(r -> {
+					remainingItems.addAll(r.value().getRemainingItems(craftingInput));
+					return r.value().assemble(craftingInput, registryAccess);
+				})
 				.orElse(null);
 		return result;
 	}
