@@ -38,14 +38,25 @@ public enum CrafterUnpackingHandler implements UnpackingHandler {
 		if (inventories.isEmpty())
 			return false;
 
+		int gridWidth = input.getGridWidth(level, pos);
+		if (gridWidth <= 0)
+			gridWidth = inventories.size();
+		int patternSize = craftingContext.size();
+		int patternWidth = orderContext.orderedCrafts().get(0).width();
+		if (patternWidth <= 0)
+			patternWidth = 3;
+
 		// insert in the order's defined ordering
-		int max = Math.min(inventories.size(), craftingContext.size());
-		outer: for (int i = 0; i < max; i++) {
+		outer: for (int i = 0; i < patternSize; i++) {
 			BigItemStack targetStack = craftingContext.get(i);
 			if (targetStack.stack.isEmpty())
 				continue;
 
-			Inventory inventory = inventories.get(i);
+			int targetIndex = i / patternWidth * gridWidth + i % patternWidth;
+			if (targetIndex >= inventories.size())
+				continue;
+
+			Inventory inventory = inventories.get(targetIndex);
 			// if there's already an item here, no point in trying
 			if (!inventory.getStackInSlot(0).isEmpty())
 				continue;
@@ -71,7 +82,18 @@ public enum CrafterUnpackingHandler implements UnpackingHandler {
 		}
 
 		if (!simulate) {
-			crafter.checkCompletedRecipe(true);
+			boolean recipeComplete = true;
+			for (int i = 0; i < patternSize; i++) {
+				if (craftingContext.get(i).stack.isEmpty())
+					continue;
+				int targetIndex = i / patternWidth * gridWidth + i % patternWidth;
+				if (targetIndex >= inventories.size() || inventories.get(targetIndex).getStackInSlot(0).isEmpty()) {
+					recipeComplete = false;
+					break;
+				}
+			}
+			if (recipeComplete)
+				crafter.checkCompletedRecipe(true);
 		}
 
 		return true;
