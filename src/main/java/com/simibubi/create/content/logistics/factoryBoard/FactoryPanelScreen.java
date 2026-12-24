@@ -99,7 +99,13 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 		craftingIngredients = convertRecipeToPackageOrderContext(availableCraftingRecipe, inputConfig, false);
 	}
 
+	public record RecipePattern(List<BigItemStack> stacks, int width, int height) {}
+
 	public static List<BigItemStack> convertRecipeToPackageOrderContext(CraftingRecipe availableCraftingRecipe, List<BigItemStack> inputs, boolean respectAmounts) {
+		return convertRecipeToPattern(availableCraftingRecipe, inputs, respectAmounts).stacks();
+	}
+
+	public static RecipePattern convertRecipeToPattern(CraftingRecipe availableCraftingRecipe, List<BigItemStack> inputs, boolean respectAmounts) {
 		List<BigItemStack> craftingIngredients = new ArrayList<>();
 		BigItemStack emptyIngredient = new BigItemStack(ItemStack.EMPTY, 1);
 		NonNullList<Ingredient> ingredients = availableCraftingRecipe.getIngredients();
@@ -143,7 +149,9 @@ public class FactoryPanelScreen extends AbstractSimiScreen {
 		while (craftingIngredients.size() < 9)
 			craftingIngredients.add(emptyIngredient);
 
-		return craftingIngredients;
+		int patternWidth = Math.max(3, width);
+		int patternHeight = (craftingIngredients.size() + patternWidth - 1) / patternWidth;
+		return new RecipePattern(craftingIngredients, patternWidth, patternHeight);
 	}
 
 	@Override

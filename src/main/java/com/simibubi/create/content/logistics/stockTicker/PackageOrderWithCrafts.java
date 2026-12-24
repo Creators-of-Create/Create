@@ -43,18 +43,31 @@ public record PackageOrderWithCrafts(PackageOrder orderedStacks, List<CraftingEn
 	}
 
 	public static PackageOrderWithCrafts singleRecipe(List<BigItemStack> pattern) {
-		return new PackageOrderWithCrafts(PackageOrder.empty(), List.of(new CraftingEntry(new PackageOrder(pattern), 1)));
+		return singleRecipe(pattern, 0, 0);
 	}
 
-	public record CraftingEntry(PackageOrder pattern, int count) {
+	public static PackageOrderWithCrafts singleRecipe(List<BigItemStack> pattern, int width, int height) {
+		return new PackageOrderWithCrafts(PackageOrder.empty(),
+			List.of(new CraftingEntry(new PackageOrder(pattern), 1, width, height)));
+	}
+
+	public record CraftingEntry(PackageOrder pattern, int count, int width, int height) {
+		public CraftingEntry(PackageOrder pattern, int count) {
+			this(pattern, count, 0, 0);
+		}
+
 		public static final Codec<CraftingEntry> CODEC = RecordCodecBuilder.create(i -> i.group(
 			PackageOrder.CODEC.fieldOf("pattern").forGetter(CraftingEntry::pattern),
-			Codec.INT.fieldOf("count").forGetter(CraftingEntry::count)
+			Codec.INT.fieldOf("count").forGetter(CraftingEntry::count),
+			Codec.INT.optionalFieldOf("width", 0).forGetter(CraftingEntry::width),
+			Codec.INT.optionalFieldOf("height", 0).forGetter(CraftingEntry::height)
 		).apply(i, CraftingEntry::new));
 
 		public static final StreamCodec<RegistryFriendlyByteBuf, CraftingEntry> STREAM_CODEC = StreamCodec.composite(
 			PackageOrder.STREAM_CODEC, s -> s.pattern,
 			ByteBufCodecs.VAR_INT, s -> s.count,
+			ByteBufCodecs.VAR_INT, s -> s.width,
+			ByteBufCodecs.VAR_INT, s -> s.height,
 			CraftingEntry::new
 		);
 	}
