@@ -6,6 +6,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Objects;
@@ -211,6 +212,30 @@ public class ConnectedInputHandler {
 				.filter(Objects::nonNull)
 				.map(MechanicalCrafterBlockEntity::getInventory)
 				.collect(Collectors.toList());
+		}
+
+		public int getGridWidth(Level world, BlockPos pos) {
+			if (!isController) {
+				BlockPos controllerPos = pos.offset(data.get(0));
+				ConnectedInput input = CrafterHelper.getInput(world, controllerPos);
+				if (input == this || input == null || !input.isController)
+					return 0;
+				return input.getGridWidth(world, controllerPos);
+			}
+
+			Direction facing = Direction.SOUTH;
+			BlockState blockState = world.getBlockState(pos);
+			if (blockState.hasProperty(MechanicalCrafterBlock.HORIZONTAL_FACING))
+				facing = blockState.getValue(MechanicalCrafterBlock.HORIZONTAL_FACING);
+			Axis compareAxis = facing.getClockWise()
+				.getAxis();
+
+			Set<Integer> columns = new HashSet<>();
+			for (BlockPos offset : data) {
+				BlockPos p = pos.offset(offset);
+				columns.add(compareAxis.choose(p.getX(), p.getY(), p.getZ()));
+			}
+			return Math.max(1, columns.size());
 		}
 
 		public void write(CompoundTag nbt) {

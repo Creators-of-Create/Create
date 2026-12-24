@@ -190,16 +190,31 @@ public class PackageRepackageHelper {
 				packagesToCreate++;
 			}
 			
-			ItemStackHandler target = new ItemStackHandler(PackageItem.SLOTS);
 			List<BigItemStack> stacks = craftingEntry.pattern().stacks();
-			for (int currentSlot = 0; currentSlot < Math.min(stacks.size(), target.getSlots()); currentSlot++)
-				target.setStackInSlot(currentSlot, stacks.get(currentSlot).stack.copyWithCount(1));
-			
-			ItemStack box = PackageItem.containing(target);
-			PackageItem.setOrder(box, r.nextInt(), 0, true, 0, true,
-				PackageOrderWithCrafts.singleRecipe(craftingEntry.pattern()
-					.stacks()));
-			packages.add(new BigItemStack(box, packagesToCreate));
+			List<ItemStack> boxesPerCraft = new ArrayList<>();
+			for (int start = 0; start < stacks.size(); start += PackageItem.SLOTS) {
+				int end = Math.min(start + PackageItem.SLOTS, stacks.size());
+				ItemStackHandler target = new ItemStackHandler(PackageItem.SLOTS);
+				boolean hasItems = false;
+				for (int slot = 0; slot < end - start; slot++) {
+					ItemStack stack = stacks.get(start + slot).stack;
+					if (stack.isEmpty())
+						continue;
+					hasItems = true;
+					target.setStackInSlot(slot, stack.copyWithCount(1));
+				}
+				if (!hasItems)
+					continue;
+
+				ItemStack box = PackageItem.containing(target);
+				PackageItem.setOrder(box, r.nextInt(), 0, true, 0, true,
+					PackageOrderWithCrafts.singleRecipe(stacks, craftingEntry.width(), craftingEntry.height()));
+				boxesPerCraft.add(box);
+			}
+
+			for (int i = 0; i < packagesToCreate; i++)
+				for (ItemStack box : boxesPerCraft)
+					packages.add(new BigItemStack(box.copy(), 1));
 		}
 		
 		return packages;
