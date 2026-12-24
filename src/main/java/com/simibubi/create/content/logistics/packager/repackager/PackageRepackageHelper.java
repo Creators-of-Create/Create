@@ -191,20 +191,33 @@ public class PackageRepackageHelper {
 			}
 			
 			List<BigItemStack> stacks = craftingEntry.pattern().stacks();
-			List<ItemStack> boxesPerCraft = new ArrayList<>();
-			for (int start = 0; start < stacks.size(); start += PackageItem.SLOTS) {
-				int end = Math.min(start + PackageItem.SLOTS, stacks.size());
-				ItemStackHandler target = new ItemStackHandler(PackageItem.SLOTS);
-				boolean hasItems = false;
-				for (int slot = 0; slot < end - start; slot++) {
-					ItemStack stack = stacks.get(start + slot).stack;
-					if (stack.isEmpty())
-						continue;
-					hasItems = true;
-					target.setStackInSlot(slot, stack.copyWithCount(1));
-				}
-				if (!hasItems)
+			List<ItemStack> packed = new ArrayList<>();
+			for (BigItemStack entry : stacks) {
+				if (entry.stack.isEmpty())
 					continue;
+				int remaining = 1;
+				for (ItemStack existing : packed) {
+					if (!ItemStack.isSameItemSameComponents(existing, entry.stack))
+						continue;
+					int space = existing.getMaxStackSize() - existing.getCount();
+					if (space <= 0)
+						continue;
+					int moved = Math.min(space, remaining);
+					existing.grow(moved);
+					remaining -= moved;
+					if (remaining == 0)
+						break;
+				}
+				if (remaining > 0)
+					packed.add(entry.stack.copyWithCount(remaining));
+			}
+
+			List<ItemStack> boxesPerCraft = new ArrayList<>();
+			for (int start = 0; start < packed.size(); start += PackageItem.SLOTS) {
+				ItemStackHandler target = new ItemStackHandler(PackageItem.SLOTS);
+				int end = Math.min(start + PackageItem.SLOTS, packed.size());
+				for (int slot = 0; slot < end - start; slot++)
+					target.setStackInSlot(slot, packed.get(start + slot));
 
 				ItemStack box = PackageItem.containing(target);
 				PackageItem.setOrder(box, r.nextInt(), 0, true, 0, true,
