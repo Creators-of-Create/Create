@@ -66,8 +66,7 @@ public class CreativeMotorBlockEntity extends GeneratingKineticBlockEntity {
 	@Override
 	public void initialize() {
 		super.initialize();
-		if (!hasSource() || getGeneratedSpeed() > getTheoreticalSpeed())
-			updateGeneratedRotation();
+		updateGeneratedRotation();
 	}
 
 	@Override
