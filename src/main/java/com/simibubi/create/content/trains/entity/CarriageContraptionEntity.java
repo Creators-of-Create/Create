@@ -326,8 +326,9 @@ public class CarriageContraptionEntity extends OrientedContraptionEntity {
 		if (carriage != null) {
 			DimensionalCarriageEntity dimensional = carriage.getDimensional(level());
 			dimensional.entity = new WeakReference<>(this);
+			dimensional.pointsInitialised = false;
 			dimensional.pivot = null;
-			carriage.updateContraptionAnchors();
+			dimensional.cutoff = 0;
 			dimensional.updateRenderedCutoff();
 		}
 		updateTrackGraph();
