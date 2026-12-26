@@ -11,7 +11,6 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -32,16 +31,6 @@ public abstract class GeneratingKineticBlockEntity extends KineticBlockEntity {
 		if (hasSource() && isSource())
 			reActivateSource = true;
 		super.removeSource();
-	}
-
-	@Override
-	public void setSource(BlockPos source) {
-		super.setSource(source);
-		BlockEntity blockEntity = level.getBlockEntity(source);
-		if (!(blockEntity instanceof KineticBlockEntity sourceBE))
-			return;
-		if (reActivateSource && Math.abs(sourceBE.getSpeed()) >= Math.abs(getGeneratedSpeed()))
-			reActivateSource = false;
 	}
 
 	@Override
